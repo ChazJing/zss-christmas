@@ -1,0 +1,69 @@
+/* 71 – responsive corner typography and independent celebration-cursor canvas. */
+.stage .signature-944 {
+  position:absolute;
+  left: max(var(--gutter), env(safe-area-inset-left));
+  bottom: max(var(--edge), calc(env(safe-area-inset-bottom) + .65rem));
+  font: 400 clamp(2.3rem, 2.5vw, 3.8rem)/1 "Pinyon Script", "Times New Roman", cursive;
+  font-style: italic;
+  color: #f4dbb2;
+  text-shadow: 0 0 19px #ffc47c40;
+  pointer-events:none;
+  z-index:2;
+  transition: opacity .4s;
+}
+.stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4] {
+  top: max(1.1rem,env(safe-area-inset-top));
+  right: max(var(--gutter),env(safe-area-inset-right));
+  left:auto; bottom:auto; translate:none; width:max-content;
+  max-width:calc(100vw - 2 * var(--gutter));
+  justify-items:end; text-align:right; gap:.6rem;
+}
+.stage:not([data-opening]) .title[data-astro-cid-jwurbz7j] {
+  display:flex; gap:.18em; justify-content:flex-end; align-items:baseline;
+  font-size:clamp(2.55rem,4.5vw,5.2rem); line-height:1.12;
+}
+.stage:not([data-opening]) .title .line[data-astro-cid-jwurbz7j] { margin-left:calc(var(--bleed) * -1); }
+.stage .top[data-astro-cid-6jukbrj4] {pointer-events:none; justify-content:flex-start}
+.stage .corner[data-astro-cid-6jukbrj4] {top:8.5rem}
+.stage[data-opening] .signature-944,
+.stage[data-clean] .signature-944,
+.stage[data-theming] .signature-944,
+.stage[data-focus] .signature-944 {opacity:0;visibility:hidden}
+.stage .presets [data-theme-pick="galaxy"] .swatch {background:conic-gradient(#bff5ff,#f0c996,#eeb4dd,#b5b8fa,#bff5ff)}
+.stage .celebration-canvas {
+  position:absolute; inset:0; width:100%;height:100%;z-index:9;
+  pointer-events:none; background:transparent; display:block;
+}
+.stage[data-clean] .celebration-canvas {opacity:0}
+@media (max-width:640px) {
+  .stage .signature-944 {bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.4rem);font-size:2.5rem}
+  .stage:not([data-opening]) .intro[data-astro-cid-6jukbrj4] {top:max(.8rem,env(safe-area-inset-top)); max-width:54vw}
+  .stage:not([data-opening]) .title[data-astro-cid-jwurbz7j] {display:grid;gap:0;justify-items:end;font-size:clamp(2rem,8vw,3.5rem);line-height:.94}
+  .stage .top[data-astro-cid-6jukbrj4] {font-size:.63rem;letter-spacing:.09em;padding-top:max(1.2rem,env(safe-area-inset-top))}
+  .stage .corner[data-astro-cid-6jukbrj4] {top:7.8rem}
+  .stage .dock[data-astro-cid-6jukbrj4] {bottom:max(1rem,env(safe-area-inset-bottom))}
+  .stage .presets {flex-wrap:wrap;justify-content:center}
+}
+@media (max-width:360px) {
+  .stage .toolbar[data-astro-cid-bwl4645o] {gap:.2rem}
+  .stage .toolbar>.pill {padding-inline:.48rem}
+}
+@media (prefers-reduced-motion:reduce) {.stage .celebration-canvas {display:none}}
+
+/* Fixed gift: the underlying engine keeps these internal nodes, never exposes them. */
+.stage [data-action="upload"], .stage [data-action="share"], .stage [data-action="export"],
+.stage [data-action="greeting"], .stage [data-action="greeting-done"], .stage [data-action="remove"],
+.stage [data-action="track"], .stage [data-action="default-track"],
+.stage [data-caption-input], .stage [data-greeting-input], .stage .writer {display:none!important}
+.stage .credits-944 {
+  position:absolute; right:max(var(--gutter),env(safe-area-inset-right));
+  bottom:max(var(--edge),calc(env(safe-area-inset-bottom) + .65rem));
+  z-index:10; color:#e5cda1; font:400 12px/1.75 system-ui,sans-serif; text-align:right;
+}
+.credits-944 summary {cursor:pointer; color:#d9c4a3; list-style:none; padding:.35rem .55rem}
+.credits-944 summary::-webkit-details-marker {display:none}
+.credits-944 details[open] summary {text-decoration:underline}
+.credits-944 details div {max-width:min(420px,80vw);padding:.75rem 1rem;border:1px solid #c4a57555;border-radius:9px;background:#10111deb;text-align:left;backdrop-filter:blur(9px)}
+.credits-944 a {color:#f4d8ad;text-underline-offset:3px}
+.stage[data-opening] .credits-944,.stage[data-clean] .credits-944,.stage[data-focus] .credits-944,.stage[data-theming] .credits-944 {display:none}
+@media(max-width:640px) {.stage .credits-944{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 3.4rem)}}
