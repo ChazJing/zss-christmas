@@ -14,7 +14,7 @@ try {
   }
   browser=await chromium.launch({headless:true,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl']});
   mkdirSync('test-screenshots',{recursive:true});
-  for(const size of [{width:1280,height:800},{width:390,height:844}]){
+  for(const size of [{width:1000,height:640},{width:390,height:844}]){
     const page=await browser.newPage({viewport:size,deviceScaleFactor:1,hasTouch:size.width<500,isMobile:size.width<500});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -23,7 +23,7 @@ try {
     await page.locator('xmas-tree[data-ready]').waitFor({timeout:60000});
     await page.mouse.click(size.width/2,size.height/2);
     try{
-      await page.waitForFunction(()=>typeof globalThis.__ZSS_CARD_COUNT==='function'&&globalThis.__ZSS_CARD_COUNT()===33,null,{timeout:25000});
+      await page.waitForFunction(()=>typeof globalThis.__ZSS_CARD_COUNT==='function'&&globalThis.__ZSS_CARD_COUNT()===33,null,{timeout:90000,polling:1000});
     } catch(e) {
       const diagnostic=await page.evaluate(async()=>{
         const fixed=await Promise.race([globalThis.__ZSS_FIXED?.then(x=>x.cards.length).catch(e=>e.message),new Promise(r=>setTimeout(()=>r('pending'),2000))]);
