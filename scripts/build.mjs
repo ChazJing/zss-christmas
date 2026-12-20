@@ -82,6 +82,9 @@ function patchEngine(html){
    for(const match of code.matchAll(/.{0,70}(?:\b24\b|\b48\b).{0,70}/g)) {
      const line=match[0]; if(/card|photo|slice|length|limit|MAX|Array|slot|layer|room|thread/i.test(line)) console.log('remaining card capacity context:',line);
    }
+   for(const match of code.matchAll(/.{0,350}(?:\bwe\(\)|__ZSS_CARD_COUNT|this\.#a\.push\(|\.room\b).{0,350}/g)) {
+     console.log('card load context:',match[0]);
+   }
    // GLSL sprite hue and slight floating movement for new ornaments, matched to the same world transform.
    code=only(code,'flat out int vVariant;','flat out int vVariant;\nout float vHue;');
    code=only(code,'flat in int vVariant;','flat in int vVariant;\nin float vHue;\nuniform float uBubblePass;');

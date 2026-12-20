@@ -18,10 +18,21 @@ try {
     const page=await browser.newPage({viewport:size,deviceScaleFactor:1,hasTouch:size.width<500,isMobile:size.width<500});
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',msg=>{if(['warning','error'].includes(msg.type())) console.log('browser',msg.type(),msg.text().slice(0,600));});
     await page.goto(url,{waitUntil:'load',timeout:60000});
     await page.locator('xmas-tree[data-ready]').waitFor({timeout:60000});
     await page.mouse.click(size.width/2,size.height/2);
-    await page.waitForFunction(()=>typeof globalThis.__ZSS_CARD_COUNT==='function'&&globalThis.__ZSS_CARD_COUNT()===33,null,{timeout:60000});
+    try{
+      await page.waitForFunction(()=>typeof globalThis.__ZSS_CARD_COUNT==='function'&&globalThis.__ZSS_CARD_COUNT()===33,null,{timeout:25000});
+    } catch(e) {
+      const diagnostic=await page.evaluate(async()=>{
+        const fixed=await Promise.race([globalThis.__ZSS_FIXED?.then(x=>x.cards.length).catch(e=>e.message),new Promise(r=>setTimeout(()=>r('pending'),2000))]);
+        return {fixed,count:typeof globalThis.__ZSS_CARD_COUNT==='function'?globalThis.__ZSS_CARD_COUNT():null,tree:document.querySelector('xmas-tree')?.outerHTML.slice(0,600)};
+      });
+      console.log('CARD LOAD DIAGNOSTIC',JSON.stringify(diagnostic),'errors',errors);
+      await page.screenshot({path:'test-screenshots/failure-'+size.width+'.png'});
+      throw e;
+    }
     const counts=await page.evaluate(async()=>({configured:(await globalThis.__ZSS_FIXED).cards.length,rendered:globalThis.__ZSS_CARD_COUNT()}));
     assert.deepEqual(counts,{configured:33,rendered:33});
     assert.equal(await page.locator('[data-action="upload"]').isVisible(),false);
