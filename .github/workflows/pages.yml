@@ -20,6 +20,16 @@ jobs:
           node-version: 22
       - run: npm run build
       - run: npm test
+      - run: find .vendor/xmas -maxdepth 3 -iname '*license*' -o -iname '*ofl*'
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install chromium --with-deps
+      - run: node tests/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-screenshots
+          path: test-screenshots/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: website-preview

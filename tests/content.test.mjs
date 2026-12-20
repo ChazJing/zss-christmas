@@ -16,6 +16,9 @@ test('rendered static website',()=>{
   const html=readFileSync(file,'utf8');
   assert.match(html,/ZSSCanopy/);
   assert.match(html,/__ZSS_FIXED/);
+  assert.match(html,/TEXTURE_2D_ARRAY,S,33/);
+  assert.match(html,/get room\(\)\{return 33-/);
+  assert.match(html,/cards:this\.#x\(this\.#l\.cards,13,\[3,3,3,4\],1,33\)/);
   assert.match(html,/感谢71老师/);
   assert.match(html,/signature-944/);
   assert.doesNotMatch(html,/fetch\(['"]\/api\/share/);

@@ -71,9 +71,16 @@ function patchEngine(html){
    code=only(code,/var Te=e=>M\(A,[^]*?\),N=\{/,'var Te=async()=>{},Ee=async()=>{},De=async()=>(await globalThis.__ZSS_FIXED).track,Oe=async()=>{},ke=async()=>{},N={');
    // Expand an upstream photo-list slice if present. The fixed configuration is 24 photos + 9 greetings.
    code=code.replace(/\.slice\(0,24\)/g,'.slice(0,33)');
-   // Report card-cap contexts during CI, to validate the minified upstream's hard-coded limits.
-   for(const match of code.matchAll(/.{0,45}(?:\b24\b|\b24e0\b).{0,45}/g)) {
-     const line=match[0]; if(/card|photo|slice|length|limit|MAX|Array|slot/i.test(line)) console.log('card capacity context:',line);
+   // The GPU card instance buffer, card texture array, threads, and free-layer pool
+   // must all use the same capacity. These are verified matches in the pinned engine.
+   code=only(code,'cards:this.#x(this.#l.cards,13,[3,3,3,4],1,24),threads:this.#x(this.#l.threads,4,[4],0,48)','cards:this.#x(this.#l.cards,13,[3,3,3,4],1,33),threads:this.#x(this.#l.threads,4,[4],0,66)');
+   code=only(code,'this.#S(e.TEXTURE_2D_ARRAY,S,24)','this.#S(e.TEXTURE_2D_ARRAY,S,33)');
+   code=only(code,'get room(){return 24-(this.#c()?this.#a.length:0)}','get room(){return 33-(this.#c()?this.#a.length:0)}');
+   code=only(code,'Array.from({length:24},(e,t)=>t).find(e=>!t.has(e))','Array.from({length:33},(e,t)=>t).find(e=>!t.has(e))');
+   code=only(code,'Array.from({length:33},(e,t)=>t).find(e=>!t.has(e));if(n===void 0)','Array.from({length:33},(e,t)=>t).find(e=>!t.has(e));globalThis.__ZSS_CARD_COUNT=()=>this.#a.length;if(n===void 0)');
+   // Audit any remaining literal card limit or buffer capacity in build logs.
+   for(const match of code.matchAll(/.{0,70}(?:\b24\b|\b48\b).{0,70}/g)) {
+     const line=match[0]; if(/card|photo|slice|length|limit|MAX|Array|slot|layer|room|thread/i.test(line)) console.log('remaining card capacity context:',line);
    }
    // GLSL sprite hue and slight floating movement for new ornaments, matched to the same world transform.
    code=only(code,'flat out int vVariant;','flat out int vVariant;\nout float vHue;');
