@@ -77,15 +77,18 @@ function patchEngine(html){
    code=only(code,'this.#S(e.TEXTURE_2D_ARRAY,S,24)','this.#S(e.TEXTURE_2D_ARRAY,S,33)');
    code=only(code,'get room(){return 24-(this.#c()?this.#a.length:0)}','get room(){return 33-(this.#c()?this.#a.length:0)}');
    code=only(code,'Array.from({length:24},(e,t)=>t).find(e=>!t.has(e))','Array.from({length:33},(e,t)=>t).find(e=>!t.has(e))');
+   // Minified typed-array lengths for 24*13 card attributes and 48*4 thread attributes.
+   // Expand the CPU-side arrays as well as the GPU instance capacity.
+   for(const [before,after] of [['new Float32Array(312)','new Float32Array(429)'],['new Float32Array(192)','new Float32Array(264)'],['new Float32Array(24*13)','new Float32Array(33*13)'],['new Float32Array(48*4)','new Float32Array(66*4)']]) {
+     if(code.includes(before)) {console.log('expanded fixed card CPU buffer:',before);code=only(code,before,after);}
+   }
    code=only(code,'Array.from({length:33},(e,t)=>t).find(e=>!t.has(e));if(n===void 0)','Array.from({length:33},(e,t)=>t).find(e=>!t.has(e));globalThis.__ZSS_CARD_COUNT=()=>this.#a.length;if(n===void 0)');
    // Decode all fixed images concurrently, then upload each card in one synchronous
    // batch instead of waiting a rendered frame between 33 serial image decodes.
    code=only(code,'async restore(){let e=[];try{e=await we()}catch{}for(let t of e.slice(0,33))await this.#u({kind:t.kind,media:t}).catch(()=>void 0);this.#a.length||await this.#d()}',
      'async restore(){let e=[];try{e=await we()}catch(err){console.error("固定素材载入失败",err)}globalThis.__ZSS_CARD_COUNT=()=>this.#a.length;const batch=await Promise.all(e.slice(0,33).map(async media=>{try{return {media,bitmap:await createImageBitmap(media.blob)}}catch(err){console.error("卡片解码失败",err);return null}}));for(const item of batch){if(!item)continue;const n=this.#a.length,r={kind:"photo",media:item.media,layer:n},i={kind:"photo",image:item.bitmap,width:item.bitmap.width,height:item.bitmap.height,caption:item.media.caption,video:!1};try{O(this.#r,i);xt(i);this.#t.setFace(n,this.#r);this.#a.push(r);this.#e.add(n)}catch(err){console.error("卡片挂载失败",err)}}this.#a.length||await this.#d()}');
    // Audit any remaining literal card limit or buffer capacity in build logs.
-   for(const match of code.matchAll(/.{0,70}(?:\b24\b|\b48\b).{0,70}/g)) {
-     const line=match[0]; if(/card|photo|slice|length|limit|MAX|Array|slot|layer|room|thread/i.test(line)) console.log('remaining card capacity context:',line);
-   }
+   for(const match of code.matchAll(/.{0,95}new Float32Array\([^)]{1,90}\).{0,95}/g)) console.log('float buffer context:',match[0]);
    // GLSL sprite hue and slight floating movement for new ornaments, matched to the same world transform.
    code=only(code,'flat out int vVariant;','flat out int vVariant;\nout float vHue;');
    code=only(code,'flat in int vVariant;','flat in int vVariant;\nin float vHue;\nuniform float uBubblePass;');

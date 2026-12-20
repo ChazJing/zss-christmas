@@ -17,7 +17,7 @@ try {
   for(const size of [{width:1000,height:640},{width:390,height:844}]){
     const page=await browser.newPage({viewport:size,deviceScaleFactor:1,hasTouch:size.width<500,isMobile:size.width<500});
     const errors=[];
-    page.on('pageerror',e=>errors.push(e.message));
+    page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR STACK',e.stack);});
     page.on('console',msg=>{if(['warning','error'].includes(msg.type())) console.log('browser',msg.type(),msg.text().slice(0,600));});
     await page.goto(url,{waitUntil:'load',timeout:60000});
     await page.locator('xmas-tree[data-ready]').waitFor({timeout:60000});
