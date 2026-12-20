@@ -157,7 +157,7 @@
     "愿寒冬过后，尽是春光。",
     "Merry Christmas & Happy New Year!"
   ],
-  "music": null,
+  "music": "media/music.m4a",
   "defaultTheme": "galaxy",
   "playMusicOnFirstInteraction": true
 }

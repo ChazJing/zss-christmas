@@ -4,7 +4,9 @@
 
 ## 素材
 
-第一阶段采用 24 张匿名占位卡片和 9 句固定的圣诞祝福。正式照片与音乐由项目拥有者提供；照片的 file 字段按顺序设置为 content/media 目录内的相对路径（例如 media/photo-01.webp），音乐设置为相同目录下的 m4a 文件。访客无上传、分享链接、祝福编辑、删除及换歌入口。
+第一阶段采用 24 张匿名占位卡片和 9 句固定的圣诞祝福。照片暂待提供，背景音乐复用原 christmas-tree 仓库的固定音频；照片的 file 字段按顺序设置为 content/media 目录内的相对路径（例如 media/photo-01.webp），音乐设置为相同目录下的 m4a 文件。访客无上传、分享链接、祝福编辑、删除及换歌入口。
+
+更换背景音乐：用新的 M4A 音频直接替换 `content/media/music.m4a`（保持文件名与格式），提交后手动运行 Pages 部署工作流，不需要改动其他代码。
 
 ## 构建
 
@@ -19,6 +21,7 @@ GitHub Pages：Settings → Pages → Source 选择 GitHub Actions；Actions 中
 - [ChazJing/christmas-tree](https://github.com/ChazJing/christmas-tree)：原静态改造、装饰及庆典光标。
 - React Bits Celebration Cursor：彩纸光标设计灵感，独立代码实现。
 - MediaPipe、Long Cang、Pinyon Script、Archivo、Noto Sans SC，保留原许可。
+- HOYO-MiX《华灯星聚 Myriad of Lights》：音乐版权归权利人所有，沿用原 christmas-tree 仓库的 AAC/M4A 音频。
 - 感谢71老师。
 
 许可详情见 licenses/README.md。正式素材必须具有公开使用权限。
