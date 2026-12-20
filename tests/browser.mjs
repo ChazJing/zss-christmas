@@ -35,6 +35,17 @@ try {
     }
     const counts=await page.evaluate(async()=>({configured:(await globalThis.__ZSS_FIXED).cards.length,rendered:globalThis.__ZSS_CARD_COUNT()}));
     assert.deepEqual(counts,{configured:33,rendered:33});
+    const assets=await page.evaluate(async()=>{
+      const fixed=await globalThis.__ZSS_FIXED;
+      return {
+        photos:fixed.cards.filter(c=>c.id.startsWith('photo-944-') && c.blob.type==='image/webp' && c.blob.size>0).length,
+        greetings:fixed.cards.filter(c=>c.id.startsWith('greeting-944-') && c.blob.type==='image/png' && c.blob.size>0).length,
+        music:fixed.track?.size || 0
+      };
+    });
+    assert.equal(assets.photos,24);
+    assert.equal(assets.greetings,9);
+    assert(assets.music>0,'background music loaded');
     assert.equal(await page.locator('[data-action="upload"]').isVisible(),false);
     assert.equal(await page.locator('[data-action="share"]').isVisible(),false);
     assert.equal(await page.locator('[data-action="greeting"]').isVisible(),false);
